@@ -567,6 +567,8 @@ By default, only the byte count is used for determining the languages percentage
 
 ### Exclude individual repositories
 
+Archived repositories are excluded from the top languages card by default. On a self-hosted instance, set `INCLUDE_ARCHIVED_REPOS=true` to include them.
+
 You can use the `&exclude_repo=repo1,repo2` parameter to exclude individual repositories.
 
 ```md
@@ -1029,6 +1031,11 @@ GitHub Readme Stats provides several environment variables that can be used to c
       <td><code>EXCLUDE_REPO</code></td>
       <td>A comma-separated list of repositories that will be excluded from stats and top languages cards on your instance. This allows repository exclusion without exposing repository names in public URLs. This enhances privacy for self-hosted instances that include private repositories in stats cards.</td>
       <td>Comma-separated repository names</td>
+    </tr>
+    <tr>
+      <td><code>INCLUDE_ARCHIVED_REPOS</code></td>
+      <td>Includes archived repositories in the top languages card. Defaults to <code>false</code>.</td>
+      <td><code>true</code> or <code>false</code></td>
     </tr>
     <tr>
       <td><code>FETCH_MULTI_PAGE_STARS</code></td>

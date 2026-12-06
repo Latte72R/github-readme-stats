@@ -18,10 +18,10 @@ const fetcher = (variables, token) => {
   return request(
     {
       query: `
-      query userInfo($login: String!) {
+      query userInfo($login: String!, $isArchived: Boolean) {
         user(login: $login) {
-          # fetch only owner repos & not forks
-          repositories(ownerAffiliations: OWNER, isFork: false, first: 100) {
+          # fetch only owner repos & not forks, optionally excluding archived repos
+          repositories(ownerAffiliations: OWNER, isFork: false, isArchived: $isArchived, first: 100) {
             nodes {
               name
               languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
@@ -69,7 +69,10 @@ const fetchTopLanguages = async (
     throw new MissingParamError(["username"]);
   }
 
-  const res = await retryer(fetcher, { login: username });
+  const res = await retryer(fetcher, {
+    login: username,
+    isArchived: process.env.INCLUDE_ARCHIVED_REPOS === "true" ? null : false,
+  });
 
   if (res.data.errors) {
     logger.error(res.data.errors);
