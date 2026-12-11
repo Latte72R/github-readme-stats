@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, jest } from "@jest/globals";
+import { afterEach, describe, expect, it } from "@jest/globals";
 import "@testing-library/jest-dom";
 import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
@@ -8,7 +8,6 @@ const mock = new MockAdapter(axios);
 
 afterEach(() => {
   mock.reset();
-  jest.restoreAllMocks();
 });
 
 const data_langs = {
@@ -63,22 +62,15 @@ const error = {
 
 describe("FetchTopLanguages", () => {
   it.each([
-    [undefined, false],
-    ["false", false],
-    ["true", null],
+    [undefined, null],
+    [false, null],
+    [true, false],
   ])(
-    "should filter archived repositories with INCLUDE_ARCHIVED_REPOS=%s",
-    async (setting, isArchived) => {
-      const env = { ...process.env };
-      delete env.INCLUDE_ARCHIVED_REPOS;
-      if (setting !== undefined) {
-        env.INCLUDE_ARCHIVED_REPOS = setting;
-      }
-      jest.replaceProperty(process, "env", env);
-
+    "should filter archived repositories with exclude_archived=%s",
+    async (excludeArchived, isArchived) => {
       mock.onPost("https://api.github.com/graphql").reply(200, data_langs);
 
-      await fetchTopLanguages("anuraghazra");
+      await fetchTopLanguages("anuraghazra", [], 1, 0, excludeArchived);
 
       const request = JSON.parse(mock.history.post[0].data);
       expect(request.query).toContain("isArchived: $isArchived");
