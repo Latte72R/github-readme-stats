@@ -57,6 +57,7 @@ const fetcher = (variables, token) => {
  * @param {string[]} exclude_repo List of repositories to exclude.
  * @param {number} size_weight Weightage to be given to size.
  * @param {number} count_weight Weightage to be given to count.
+ * @param {boolean} exclude_archived Whether to exclude archived repositories.
  * @returns {Promise<TopLangData>} Top languages data.
  */
 const fetchTopLanguages = async (
@@ -64,6 +65,7 @@ const fetchTopLanguages = async (
   exclude_repo = [],
   size_weight = 1,
   count_weight = 0,
+  exclude_archived = false,
 ) => {
   if (!username) {
     throw new MissingParamError(["username"]);
@@ -71,7 +73,7 @@ const fetchTopLanguages = async (
 
   const res = await retryer(fetcher, {
     login: username,
-    isArchived: process.env.INCLUDE_ARCHIVED_REPOS === "true" ? null : false,
+    isArchived: exclude_archived ? false : null,
   });
 
   if (res.data.errors) {
