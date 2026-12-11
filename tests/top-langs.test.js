@@ -93,6 +93,36 @@ describe("Test /api/top-langs", () => {
     expect(res.send).toHaveBeenCalledWith(renderTopLanguages(langs));
   });
 
+  it.each([
+    [undefined, null],
+    ["false", null],
+    ["true", false],
+  ])(
+    "should filter archived repositories with exclude_archived=%s",
+    async (exclude_archived, isArchived) => {
+      const req = {
+        query: {
+          username: "anuraghazra",
+          ...(exclude_archived === undefined ? {} : { exclude_archived }),
+        },
+      };
+      const res = {
+        setHeader: jest.fn(),
+        send: jest.fn(),
+      };
+      mock.onPost("https://api.github.com/graphql").reply(200, data_langs);
+
+      await topLangs(req, res);
+
+      const request = JSON.parse(mock.history.post[0].data);
+      expect(request.variables).toEqual({
+        login: "anuraghazra",
+        isArchived,
+      });
+      expect(res.send).toHaveBeenCalledWith(renderTopLanguages(langs));
+    },
+  );
+
   it("should work with the query options", async () => {
     const req = {
       query: {

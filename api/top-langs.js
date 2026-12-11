@@ -33,6 +33,7 @@ export default async (req, res) => {
     layout,
     langs_count,
     exclude_repo,
+    exclude_archived,
     size_weight,
     count_weight,
     custom_title,
@@ -123,6 +124,7 @@ export default async (req, res) => {
       parseArray(exclude_repo),
       size_weight,
       count_weight,
+      parseBoolean(exclude_archived),
     );
     const cacheSeconds = resolveCacheSeconds({
       requested: parseInt(cache_seconds, 10),

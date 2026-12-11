@@ -398,6 +398,7 @@ If we don't support your language, please consider contributing! You can find mo
 | `include_all_commits` | Count total commits instead of just the current year commits. | boolean | `false` |
 | `line_height` | Sets the line height between text. | integer | `25` |
 | `exclude_repo` | Excludes specified repositories. | string (comma-separated values) | `null` |
+| `exclude_archived` | Excludes archived repositories. | boolean | `false` |
 | `custom_title` | Sets a custom title for the card. | string | `<username> GitHub Stats` |
 | `text_bold` | Uses bold text. | boolean | `true` |
 | `disable_animations` | Disables all animations in the card. | boolean | `false` |
@@ -567,7 +568,7 @@ By default, only the byte count is used for determining the languages percentage
 
 ### Exclude individual repositories
 
-Archived repositories are excluded from the top languages card by default. On a self-hosted instance, set `INCLUDE_ARCHIVED_REPOS=true` to include them.
+Archived repositories are included by default. Use `&exclude_archived=true` to exclude them from the top languages card.
 
 You can use the `&exclude_repo=repo1,repo2` parameter to exclude individual repositories.
 
@@ -1031,11 +1032,6 @@ GitHub Readme Stats provides several environment variables that can be used to c
       <td><code>EXCLUDE_REPO</code></td>
       <td>A comma-separated list of repositories that will be excluded from stats and top languages cards on your instance. This allows repository exclusion without exposing repository names in public URLs. This enhances privacy for self-hosted instances that include private repositories in stats cards.</td>
       <td>Comma-separated repository names</td>
-    </tr>
-    <tr>
-      <td><code>INCLUDE_ARCHIVED_REPOS</code></td>
-      <td>Includes archived repositories in the top languages card. Defaults to <code>false</code>.</td>
-      <td><code>true</code> or <code>false</code></td>
     </tr>
     <tr>
       <td><code>FETCH_MULTI_PAGE_STARS</code></td>
